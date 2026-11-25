@@ -24,6 +24,8 @@ export function InvestmentProvider( { children } : { children: React.ReactNode})
                 if (loadedInvestments) {
                     setInvestments(loadedInvestments);
                 }
+
+                console.log('carga realizada pelo supabase!');
             };
 
             fetchInvestments();

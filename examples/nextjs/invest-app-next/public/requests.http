@@ -1,18 +1,18 @@
-@PUBLIC_SUPABASE_URL=https://hcozcnnnoystuyzpycnu.supabase.co
-@PUBLIC_SUPABASE_API={{PUBLIC_SUPABASE_URL}}/rest/v1
-@PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_OVFBFsQIwaCv7DEXCKn7_w_LXXwSHJb
+@url=https://hcozcnnnoystuyzpycnu.supabase.co
+@apiData={{url}}/rest/v1
+@supabaseKey=sb_publishable_OVFBFsQIwaCv7DEXCKn7_w_LXXwSHJb
 
 ### GET
-GET {{PUBLIC_SUPABASE_API}}/investments
+GET {{apiData}}/investments
 Content-Type: application/json
-Authorization: Bearer {{PUBLIC_SUPABASE_PUBLISHABLE_KEY}}
-apikey: {{PUBLIC_SUPABASE_PUBLISHABLE_KEY}}
+Authorization: Bearer {{supabaseKey}}
+apikey: {{supabaseKey}}
 
 ### POST
-POST {{PUBLIC_SUPABASE_API}}/investments
+POST {{apiData}}/investments
 Content-Type: application/json
-Authorization: Bearer {{PUBLIC_SUPABASE_PUBLISHABLE_KEY}}
-apikey: {{PUBLIC_SUPABASE_PUBLISHABLE_KEY}}
+Authorization: Bearer {{supabaseKey}}
+apikey: {{supabaseKey}}
 
 {
   "name": "Tesouro Selic 2029",
@@ -21,3 +21,8 @@ apikey: {{PUBLIC_SUPABASE_PUBLISHABLE_KEY}}
   "category": "Pós",
   "interest": "IPCA + 12%"
 }
+
+### DELETE 
+DELETE {{apiData}}/investments?value=eq.1000
+Authorization: Bearer {{supabaseKey}}
+apikey: {{supabaseKey}}

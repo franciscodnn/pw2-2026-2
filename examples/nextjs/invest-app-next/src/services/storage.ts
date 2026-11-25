@@ -15,7 +15,6 @@ export async function loadAll() {
     const response = await fetch(`${supabaseUrl}/rest/v1/investments`, {
       method: 'GET',
       headers: {
-        'Content-Type': 'application/json',
         'apikey': supabaseKey,
         'Authorization': `Bearer ${supabaseKey}`,
       },
@@ -34,8 +33,8 @@ export async function post(data: Omit<InvestmentCardModel, 'id' | 'date'>) {
 
   const { id, date, ...cleanData } = data as Partial<InvestmentCardModel>;
 
-  console.log('data');
-  console.log(cleanData);
+  // console.log('data');
+  // console.log(cleanData);
 
   try {
     const response = await fetch(`${supabaseUrl}/rest/v1/investments`, {
@@ -58,6 +57,23 @@ export async function post(data: Omit<InvestmentCardModel, 'id' | 'date'>) {
   return result;
 }
 
-async function remove(id: number) {
-  
+async function remove(id: string): Promise<boolean> {
+  let result;
+
+  if(!supabaseKey || !supabaseUrl) return false;
+
+  try {
+    const response = await fetch(`${supabaseUrl}/rest/v1/investments?id=eq.${id}`, {
+      method: 'DELETE',
+      headers: {
+        'apikey': supabaseKey,
+        'Authorization': `Bearer ${supabaseKey}`,
+      },
+    });
+    // result = await response.json();
+  } catch (error) {
+    console.error('Error loading investments:', error);
+    return false;
+  }
+  return true;
 }

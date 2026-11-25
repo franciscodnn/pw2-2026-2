@@ -22,7 +22,7 @@ export default function Public() {
   }
 
 
-  console.log( `Initial investments: ${initialInvestments}` );
+  // console.log( `Initial investments: ${initialInvestments}` );
 
   return (
     <>

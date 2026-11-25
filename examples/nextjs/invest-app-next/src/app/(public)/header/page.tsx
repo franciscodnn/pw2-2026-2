@@ -8,7 +8,7 @@ export function HeaderComponent() {
   function handleClick() {
     toggleHidden();
 
-    console.log(hidden);
+    // console.log(hidden);
   }
   return (
     <>

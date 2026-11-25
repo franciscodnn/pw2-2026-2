@@ -14,7 +14,7 @@ export function HiddenValueProvider({ children }: { children: React.ReactNode })
 
   useEffect(
     () => {
-      console.log(`useEffect: hidden alterado`);
+      // console.log(`useEffect: hidden alterado`);
     }, [hidden]);
 
   const toggleHidden = () => {

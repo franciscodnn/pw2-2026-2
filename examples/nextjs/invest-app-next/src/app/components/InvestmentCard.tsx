@@ -27,7 +27,7 @@ export function InvestmentCard({ name, value,
       <div className="flex justify-between items-start gap-3">
         <div>
           <h3 className="text-lg font-semibold text-gray-700">{name}</h3>
-          <p className="text-lg font-semibold text-gray-700">R$ {hidden ? '*****' : Number(value).toFixed(2) }</p>
+          <p className="text-lg font-semibold text-gray-700">R$ {hidden ? '*****' : Number( (value ?? 0) / 100).toFixed(2) }</p>
         </div>
       </div>
       <div className="mt-4">
@@ -38,7 +38,7 @@ export function InvestmentCard({ name, value,
           <span className="font-bold">Categoria:</span> {category}
         </p>
         <p className="text-sm text-gray-500">
-          <span className="font-bold">Data:</span> {date}
+          <span className="font-bold">Data:</span> {date?.split("T")[0]}
         </p>
         <p className="text-sm text-gray-500">
           <span className="font-bold">Taxa:</span> {interest}

@@ -2,10 +2,12 @@
 
 import React, { createContext, useState, use, useEffect } from 'react';
 import { InvestmentCardModel, investments as initialInvestments } from '@/data/data';
+import { loadAll, post } from '@/services/storage';
 
 export interface InvestmentCardContext {
     investments: InvestmentCardModel[];
     setInvestments: (investments: InvestmentCardModel[]) => void;
+    addInvestment: (data: Omit<InvestmentCardModel, 'id'>) => Promise<void>;
 };
 
 const InvestmentContext = createContext<InvestmentCardContext | null>(null);
@@ -15,11 +17,27 @@ export function InvestmentProvider( { children } : { children: React.ReactNode})
 
     useEffect(
         () => {
-            setInvestments(initialInvestments);
+            // setInvestments(initialInvestments);
+
+            const fetchInvestments = async () => {
+                const loadedInvestments = await loadAll();
+                if (loadedInvestments) {
+                    setInvestments(loadedInvestments);
+                }
+            };
+
+            fetchInvestments();
         }, []);
 
+    async function addInvestment(data: Omit<InvestmentCardModel, 'id'>) {
+        const created = await post(data);
+        if (created) {
+            setInvestments((prev) => [...prev, created]);
+        }
+    }
+
     return(
-        <InvestmentContext value={ { investments, setInvestments} }>
+        <InvestmentContext value={ { investments, setInvestments, addInvestment } }>
             { children }
         </InvestmentContext>
     );

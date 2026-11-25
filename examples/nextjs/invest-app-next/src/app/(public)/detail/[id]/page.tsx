@@ -29,7 +29,7 @@ function InvestmentDetail() {
   const params = useParams();
   // const id = params?.id;
 
-  console.log('id: ', params.id);
+  // console.log('id: ', params.id);
 
   const [counter, setCounter] = useState(0);
   // const [investment, setInvestment] = useState<InvestmentCardModel | undefined>(EMPTY_INVESTMENT);

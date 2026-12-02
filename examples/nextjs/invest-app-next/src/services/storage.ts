@@ -6,6 +6,8 @@ const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 console.log(`Supabase URL: ${supabaseUrl}`);
 console.log(`Supabase Key: ${supabaseKey}`);
 
+// Os métodos estão implementados com fetch() sem o envio do JWT pelo usuário.
+
 export async function loadAll() {
   let result;
 

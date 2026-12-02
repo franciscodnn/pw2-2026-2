@@ -2,7 +2,7 @@
 
 import React, { createContext, useState, use, useEffect } from 'react';
 import { InvestmentCardModel, investments as initialInvestments } from '@/data/data';
-import { loadAll, post } from '@/services/storage';
+import { loadAll, post } from '@/services/storage_supabase';
 
 export interface InvestmentCardContext {
     investments: InvestmentCardModel[];

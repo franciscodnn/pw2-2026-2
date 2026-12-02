@@ -1,17 +1,11 @@
-import { createClient } from '@supabase/supabase-js';
 import { InvestmentCardModel } from "@/data/data";
+import { supabase } from './supabase';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
-
-// O cliente cuida da URL /rest/v1 e dos headers apikey/Authorization
-const supabase = supabaseUrl && supabaseKey
-  ? createClient(supabaseUrl, supabaseKey)
-  : null;
+// O cliente cuida da URL /rest/v1 e dos headers apikey/Authorization.
+// Como ele é o mesmo usado no login, as requisições já levam o JWT do usuário
+// e o RLS do Supabase devolve apenas os registros dele.
 
 export async function loadAll() {
-  if (!supabase) return;
-
   const { data, error } = await supabase
     .from('investments')
     .select('*');
@@ -25,13 +19,15 @@ export async function loadAll() {
 }
 
 export async function post(data: Omit<InvestmentCardModel, 'id' | 'date'>) {
-  if (!supabase) return;
+  // uid do usuário logado: vincula o investimento ao dono (coluna "uid")
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return;
 
   const { id, date, ...cleanData } = data as Partial<InvestmentCardModel>;
 
   const { data: created, error } = await supabase
     .from('investments')
-    .insert(cleanData)
+    .insert({ ...cleanData, uid: user.id })
     .select() // equivalente ao 'Prefer: return=representation'
     .single(); // retorna o objeto em vez de um array
 
@@ -44,8 +40,6 @@ export async function post(data: Omit<InvestmentCardModel, 'id' | 'date'>) {
 }
 
 export async function remove(id: number) {
-  if (!supabase) return false;
-
   const { error } = await supabase
     .from('investments')
     .delete()

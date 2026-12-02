@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { useHiddenValue } from "@/app/_context/HiddenValueContext";
+import { supabase } from "@/services/supabase";
 
 export function HeaderComponent() {
   const { hidden, toggleHidden } = useHiddenValue();
@@ -34,6 +35,14 @@ export function HeaderComponent() {
         className="bg-gray-500 hover:bg-gray-700 text-white font-semibold px-4 py-2 rounded-full shadow-md transition">
         +
       </Link>
+      <button
+        id="btnLogout"
+        type="button"
+        onClick={() => supabase.auth.signOut()}
+        title="Sair"
+        className="bg-gray-500 hover:bg-gray-700 text-white font-semibold px-3 py-2 rounded-full shadow-md transition">
+        <Icon icon="akar-icons:sign-out" width={24} />
+      </button>
     </>
   )
 }

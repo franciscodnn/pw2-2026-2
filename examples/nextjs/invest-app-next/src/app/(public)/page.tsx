@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Icon } from "@iconify/react";
 import { useHiddenValue } from '../_context/HiddenValueContext';
-import { HeaderComponent } from './header/page';
+import { HeaderComponent } from '../components/HeaderComponent';
 import { useInvestmentContext } from '../_context/InvestmentContext';
 
 // export const instant = false;

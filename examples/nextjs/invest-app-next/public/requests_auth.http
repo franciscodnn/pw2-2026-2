@@ -30,9 +30,9 @@ Content-Type: application/json
 
 {
   "uid": "{{login.response.body.user.id}}",
-  "name":"teste",
-  "value":50000,
-  "origin":"teste",
-  "category":"teste",  
-  "interest":"teste"
+  "name":"Tesouro Reserva",
+  "value":5000,
+  "origin":"Tesouro Nacional",
+  "category":"Pós",  
+  "interest":"100% Selic"
 }

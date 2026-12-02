@@ -21,9 +21,6 @@ export default function Public() {
     setShowModal(!showModal);
   }
 
-
-  // console.log( `Initial investments: ${initialInvestments}` );
-
   return (
     <>
       <nav className="flex justify-end mb-6 gap-2">
